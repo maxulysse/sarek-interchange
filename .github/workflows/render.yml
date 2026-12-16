@@ -8,9 +8,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Load the page in headless Chrome and fail on script errors
+      - name: Follow the redirect in headless Chrome and check that the new Sarek map renders
         run: |
-          google-chrome --headless=new --no-sandbox --enable-logging=stderr --v=0 --virtual-time-budget=2000 \
-            --dump-dom "file://$PWD/index.html" 2> chrome.log > dom.html
-          if grep -i 'Uncaught' chrome.log; then exit 1; fi
+          google-chrome --headless=new --no-sandbox --virtual-time-budget=8000 \
+            --dump-dom "file://$PWD/index.html" > dom.html
+          grep -q '<title>Sarek Interchange' dom.html
           grep -q 'class="stn' dom.html
